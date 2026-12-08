@@ -23,7 +23,7 @@ You need five things in place before you call a route.
 - **The extension is installed and enabled in the project**, with the permissions in [section 3](#3-requirements), and the configured model is available to the project.
 - **An operator token** with the role the route needs: `PROJECT_EDITOR` for `POST /reviews/trigger` and `POST /reviews/:review_id/retrigger`; `PROJECT_VIEWER` for the reads; `PROJECT_ADMIN` for the erase.
 - **An admin** to approve each proposal in the platform approval queue. Until an admin approves, the read routes do not return the review.
-- **The collection exists.** `code_review_findings` is created by the install. The agent proposes into it and writes nothing to it directly.
+- **The collection exists.** `code_review_findings` exists in the project; the extension does not create it. An operator creates it in the Console (Data > Collections). The agent proposes into it and writes nothing to it directly.
 - **The environment variables set:** `K9O_GATEWAY_URL`, `K9O_PROJECT_SLUG` and `K9O_OPERATOR_TOKEN` ([section 8](#8-placeholders)).
 
 The first route to call is [`POST /reviews/trigger`](api-reference.md#post-reviewstrigger). It requires `pr_id`, `source` (a label of 1 to 32 lowercase letters, digits or hyphens, such as `ci`), `repo`, `title`, `description`, `author_username`, `commit_message`, `files_changed`, `diff_truncated` (at most 60000 characters; you truncate it), `files_added`, `files_modified`, `files_deleted`, `lines_added` and `lines_deleted`. The call answers `queued` with a `review_id`; an admin approves that change in the platform approval queue, and then [`GET /reviews/:review_id`](api-reference.md#get-reviewsreview_id) returns the review.
